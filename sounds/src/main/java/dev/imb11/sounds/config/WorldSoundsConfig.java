@@ -99,7 +99,7 @@ public class WorldSoundsConfig extends ConfigGroup<WorldSoundsConfig> implements
                         .name(Component.literal("Open Wiki"))
                         .description(OptionDescription.EMPTY)
                         //? if <26.3 {
-                        .action((screen, option) -> Util.getPlatform().openUri("https://github.com/IMB11-Mods/JavaEditionMods/wiki"))
+                        .action((screen, option) -> com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create("https://github.com/IMB11-Mods/JavaEditionMods/wiki")))
                         //?} else {
                         /*.action((screen, option) -> Blaze3D.openUri(URI.create("https://github.com/IMB11-Mods/JavaEditionMods/wiki")))
                         *///?}

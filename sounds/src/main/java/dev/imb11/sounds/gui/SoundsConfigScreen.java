@@ -32,7 +32,7 @@ public class SoundsConfigScreen extends Screen {
     public void onClose() {
         assert this.minecraft != null;
         //? if <26.3 {
-        this.minecraft.setScreen(this.parent);
+        this.minecraft.gui.setScreen(this.parent);
         //?} else {
         /*this.minecraft.gui.setScreen(this.parent);
         *///?}
@@ -106,7 +106,7 @@ public class SoundsConfigScreen extends Screen {
                 gridX + 0 * cellWidth, gridY + 0 * cellHeight, 2 * cellWidth - 6, 2 * cellHeight - 6, // -6 for padding of 3 on each side
                 worldSoundsConfig.getName(), worldSoundsConfig.getIcon(), btn -> {
             //? if <26.3 {
-            this.minecraft.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
+            this.minecraft.gui.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
             //?} else {
             /*this.minecraft.gui.setScreen(worldSoundsConfig.getYACL().generateScreen(this));
             *///?}
@@ -118,7 +118,7 @@ public class SoundsConfigScreen extends Screen {
                 gridX + 2 * cellWidth, gridY + 0 * cellHeight, 2 * cellWidth - 6, cellHeight - 6,
                 chatSoundsConfig.getName(), chatSoundsConfig.getIcon(), btn -> {
             //? if <26.3 {
-            this.minecraft.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
+            this.minecraft.gui.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
             //?} else {
             /*this.minecraft.gui.setScreen(chatSoundsConfig.getYACL().generateScreen(this));
             *///?}
@@ -130,7 +130,7 @@ public class SoundsConfigScreen extends Screen {
                 gridX + 2 * cellWidth, gridY + 1 * cellHeight, cellWidth - 6, cellHeight - 6,
                 eventSoundsConfig.getName(), eventSoundsConfig.getIcon(), btn -> {
             //? if <26.3 {
-            this.minecraft.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
+            this.minecraft.gui.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
             //?} else {
             /*this.minecraft.gui.setScreen(eventSoundsConfig.getYACL().generateScreen(this));
             *///?}
@@ -142,7 +142,7 @@ public class SoundsConfigScreen extends Screen {
                 gridX + 3 * cellWidth, gridY + 1 * cellHeight, cellWidth - 6, 2 * cellHeight - 6,
                 modConfig.getName(), modConfig.getIcon(), btn -> {
             //? if <26.3 {
-            this.minecraft.setScreen(modConfig.getYACL().generateScreen(this));
+            this.minecraft.gui.setScreen(modConfig.getYACL().generateScreen(this));
             //?} else {
             /*this.minecraft.gui.setScreen(modConfig.getYACL().generateScreen(this));
             *///?}
@@ -154,7 +154,7 @@ public class SoundsConfigScreen extends Screen {
                 gridX + 0 * cellWidth, gridY + 2 * cellHeight, 3 * cellWidth - 6, cellHeight - 6,
                 uiSoundsConfig.getName(), uiSoundsConfig.getIcon(), btn -> {
             //? if <26.3 {
-            this.minecraft.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
+            this.minecraft.gui.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
             //?} else {
             /*this.minecraft.gui.setScreen(uiSoundsConfig.getYACL().generateScreen(this));
             *///?}
@@ -164,17 +164,17 @@ public class SoundsConfigScreen extends Screen {
         int discordAndKoFiButtonsWidth = 80 + 80 + 33; // button widths + left margin of Ko-Fi button + right margin of Discord button
         int doneButtonWidth = this.width - discordAndKoFiButtonsWidth;
         //? if <26.3 {
-        Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.setScreen(this.parent), Supplier::get);
+        Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.gui.setScreen(this.parent), Supplier::get);
         //?} else {
         /*Button buttonWidget = new GreyButton(180, this.height - 30, doneButtonWidth, 20, CommonComponents.GUI_DONE, (btn) -> this.minecraft.gui.setScreen(this.parent), Supplier::get);
         *///?}
         //? if <26.3 {
-        Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> Util.getPlatform().openUri("https://ko-fi.com/imb11"), Supplier::get);
+        Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create("https://ko-fi.com/imb11")), Supplier::get);
         //?} else {
         /*Button koFiButton = new GreyButton(10, this.height - 30, 80, 20, Component.literal("Donate").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD), (btn) -> Blaze3D.openUri(URI.create("https://ko-fi.com/imb11")), Supplier::get);
         *///?}
         //? if <26.3 {
-        Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> Util.getPlatform().openUri("https://discord.imb11.dev/"), Supplier::get);
+        Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> com.mojang.blaze3d.Blaze3D.openUri(java.net.URI.create("https://discord.imb11.dev/")), Supplier::get);
         //?} else {
         /*Button discordButton = new GreyButton(95, this.height - 30, 80, 20, Component.literal("Discord").withStyle(ChatFormatting.AQUA).withStyle(ChatFormatting.BOLD), (btn) -> Blaze3D.openUri(URI.create("https://discord.imb11.dev/")), Supplier::get);
         *///?}

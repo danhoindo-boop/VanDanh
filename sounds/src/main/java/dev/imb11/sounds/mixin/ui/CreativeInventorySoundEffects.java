@@ -12,7 +12,7 @@ import dev.imb11.sounds.util.MixinStatics;
 import net.minecraft.world.inventory.ContainerInput;
 import org.jetbrains.annotations.Nullable;
 //? if <26.3 {
-import org.lwjgl.glfw.GLFW;
+// GLFW removed for 26.3 (SDL)
 //?} else {
 /*import net.minecraft.util.Util;
 *///?}
@@ -78,7 +78,7 @@ public abstract class CreativeInventorySoundEffects extends net.minecraft.client
     @Inject(method = "slotClicked", at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;handleCreativeModeItemAdd(Lnet/minecraft/world/item/ItemStack;I)V"), cancellable = false)
     public void $mass_item_delete_sound_effect(Slot slot, int slotId, int button, ContainerInput actionType, CallbackInfo ci) {
         //? if <26.3 {
-        double currentTime = GLFW.glfwGetTime();
+        double currentTime = net.minecraft.util.Util.getMillis() / 1000.0;
         //?} else {
         /*double currentTime = Util.getMillis() / 1000.0;
         *///?}
