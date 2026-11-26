@@ -1,0 +1,37 @@
+{
+  "ambient.cave": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "horror_audio:cave_dread_1",
+        "volume": 0.75,
+        "weight": 2
+      },
+      {
+        "name": "horror_audio:cave_dread_2",
+        "volume": 0.76,
+        "weight": 2
+      },
+      {
+        "name": "horror_audio:cave_dread_3",
+        "volume": 0.73,
+        "weight": 1
+      }
+    ]
+  },
+  "ambient.underwater.additions": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "horror_audio:underwater_dread_1",
+        "volume": 0.55,
+        "weight": 2
+      },
+      {
+        "name": "horror_audio:underwater_dread_2",
+        "volume": 0.55,
+        "weight": 1
+      }
+    ]
+  }
+}

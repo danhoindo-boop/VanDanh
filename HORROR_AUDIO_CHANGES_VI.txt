@@ -1,0 +1,15 @@
+SOUNDS HORROR — CAP NHAT MA NGUON CHO MINECRAFT 26.3 / FABRIC
+
+Thay doi:
+- 5 thanh dieu chinh am luong trong Sounds > Mod Options > Horror Audio - Volume.
+- Thay doi am luong luc phat cho ambient.cave, ambient.underwater.*, sounds:item.sword.swoosh, sounds:block.*, sounds:item.* / sounds:ui.* / sounds:world.*.
+- Dua cac file am thanh Horror Physical Audio vao assets.
+- Am thanh hang dong/duoi nuoc duoc goi qua vanilla sound event; khong phai he thong ambience lien tuc moi.
+
+CHU Y:
+- Day la MA NGUON da sua, KHONG phai JAR hoan chinh.
+- Chua bien dich/thu nghiem voi Minecraft 26.3. Phan Mixin can duoc kiem chung voi mappings thuc te.
+- 5 sliders khong bao quat tat ca am thanh vanilla va cua moi mod khac.
+- Ban can JDK 25, Gradle 9.7 va cac dependency Fabric truoc khi build.
+- Mod Sounds gom dependency MRU, YACL va Fabric API.
+- Khong duoc dua ZIP nay vao mods.

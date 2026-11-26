@@ -1,0 +1,21 @@
+SOUNDS HORROR 26.3 — FABRIC, HUONG DAN BUILD QUA GITHUB ACTIONS
+=============================================================
+CHU Y: Day la DU AN MA NGUON, khong phai mod .jar da duoc kiem nghiem.
+
+1. Tao mot repository GitHub RIENG TU (Private), trong (empty).
+2. Giai nen ZIP nay. Tai toan bo NOI DUNG ben trong thu muc JavaEditionMods-main
+   len thu muc goc repository. Can giu cac thu muc .github, gradle, sounds, mru,
+   build-logic va cac file gradlew, settings.gradle.kts... khong tai ZIP lam mot file don.
+3. Vao tab Actions -> Build Sounds Horror 26.3 (Fabric) -> Run workflow.
+4. Neu build THÀNH CÔNG: mo run -> Artifacts -> Sounds-Horror-26.3-Fabric,
+   tai artifact ve (GitHub se dong goi trong ZIP). Giai nen va lay file
+   Sounds_Horror_26.3_Fabric.jar.
+5. Chuyen file sounds goc ra khoi .minecraft/mods; chep JAR moi vao .minecraft/mods.
+   Giu lai cac dependency Fabric API, MRU va YACL dang su dung.
+6. Mo Mod Menu -> Sounds -> Mod-Specific Options -> Horror Audio - Volume.
+   Neu crash, gui lai noi dung log Gradle hoac latest.log Minecraft de sua.
+
+5 thanh am luong: hang dong, duoi nuoc, vung kiem, item/cong cu, block.
+Khoang 0-200%. Khong bao gom tat ca am thanh Minecraft / mod khac.
+KHONG CAM KET: Build/bytecode/Mixin chua duoc kiem tra do moi truong hien tai
+khong the ket noi kho Gradle va khong co JDK 25.

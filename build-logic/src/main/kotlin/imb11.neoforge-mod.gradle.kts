@@ -1,0 +1,58 @@
+import org.gradle.language.jvm.tasks.ProcessResources
+
+plugins {
+    id("net.neoforged.moddev")
+    id("imb11.mod")
+}
+
+val catalog = minecraftCatalog
+val minecraftVersion = project.minecraftVersion
+val metadata = modMetadata
+
+neoForge {
+    enable {
+        version = catalog.findVersion("neoforge").get().requiredVersion
+        isDisableRecompilation = providers.environmentVariable("CI").map { it == "true" }.getOrElse(false)
+    }
+    validateAccessTransformers = true
+    mods {
+        register(metadata.id) {
+            sourceSet(sourceSets["main"])
+        }
+    }
+    runs {
+        configureEach {
+            ideName.set("${metadata.required("mod.name")} - $minecraftVersion - NeoForge - ${name.replaceFirstChar { it.titlecase() }}")
+            ideFolderName.set(metadata.required("mod.name"))
+        }
+        register("client") {
+            client()
+            gameDirectory.set(rootProject.layout.projectDirectory.dir("run/${metadata.id}/$minecraftVersion/neoforge/client"))
+            if (providers.gradleProperty("with_iris").isPresent || providers.gradleProperty("with_sodium").isPresent) {
+                systemProperty("neoforge.disableGlValidation", "true")
+                systemProperty("neoforge.disableBlaze3DValidation", "true")
+            }
+        }
+        if (metadata.optional("mod.environment") != "client") {
+            register("server") {
+                server()
+                gameDirectory.set(rootProject.layout.projectDirectory.dir("run/${metadata.id}/$minecraftVersion/neoforge/server"))
+            }
+        }
+        if (providers.gradleProperty("gametest").isPresent && metadata.optional("mod.gametest").toBoolean()) {
+            register("gameTestServer") {
+                type = "gameTestServer"
+                gameDirectory.set(rootProject.layout.projectDirectory.dir("run/${metadata.id}/$minecraftVersion/neoforge/gametest"))
+                systemProperty("neoforge.enabledGameTestNamespaces", metadata.id)
+            }
+        }
+    }
+}
+
+tasks.named("createMinecraftArtifacts") {
+    dependsOn("stonecutterGenerate")
+}
+
+tasks.named<ProcessResources>("processResources") {
+    exclude("fabric.mod.json", "**/*.accesswidener", "**/*.classtweaker", "META-INF/mods.toml")
+}
