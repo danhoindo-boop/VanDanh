@@ -26,8 +26,8 @@ public class VersionedUtil {
 
 	//? fabric || <26.3 {
 	public static void registerStrippable(Block input, Block output) {
-		//~ if >26.2 'registry.StrippableBlockRegistry.register'->'item.v1.BlockTransformerHelper.registerStripping'
-		net.fabricmc.fabric.api.registry.StrippableBlockRegistry.register(input, output);
+		// Minecraft 26.3 Fabric API: StrippableBlockRegistry was removed.
+		net.fabricmc.fabric.api.item.v1.BlockTransformerHelper.registerStripping(input, output);
 	}
 	//?}
 
