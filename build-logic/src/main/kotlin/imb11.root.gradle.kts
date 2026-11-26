@@ -88,10 +88,14 @@ tasks.register("publishAllMods") {
     dependsOn(modProjects.map { "${it.path}:publishMods" })
 }
 
+// Some modules are intentionally excluded in the Sounds Horror-only build.
+// Do not look up absent projects such as :fog or :snow.
 listOf(":sounds", ":fog", ":snow").forEach { mod ->
-    project(mod).pluginManager.withPlugin("imb11.publish-mod") {
-        project(mod).tasks.withType<PublishModTask>().configureEach {
-            mustRunAfter(":mru:publishMods")
+    findProject(mod)?.let { target ->
+        target.pluginManager.withPlugin("imb11.publish-mod") {
+            target.tasks.withType<PublishModTask>().configureEach {
+                mustRunAfter(":mru:publishMods")
+            }
         }
     }
 }
