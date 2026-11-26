@@ -20,6 +20,8 @@ rootProject.name = "JavaEditionMods"
 // Only configure the projects needed to build Sounds Horror for Minecraft 26.3.
 val modTargets = mapOf(
     "mru" to listOf("26.3"),
+    "fog" to listOf("26.3"),
+    "snow" to listOf("26.3"),
     "sounds" to listOf("26.3")
 )
 
