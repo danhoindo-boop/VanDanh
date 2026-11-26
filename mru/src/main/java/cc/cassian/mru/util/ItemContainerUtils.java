@@ -175,7 +175,7 @@ public class ItemContainerUtils {
 			BundleContents bundleContents = components.get(DataComponents.BUNDLE_CONTENTS);
 			if (bundleContents != null) {
 				//~ if >26.2 'itemCopyStream'->'itemCopies'
-				return bundleContents.itemCopies();
+				return bundleContents.itemCopyStream();
 			}
 		}
 		else if (components.has(DataComponents.CONTAINER)) {
@@ -184,7 +184,7 @@ public class ItemContainerUtils {
 				//? >26.2 {
 				/*return containerContents.itemCopies();
 				*///?} else if >26 {
-				return containerContents.itemCopies();
+				return containerContents.allItemsCopyStream();
 				 //?} else {
 				/*return containerContents.stream();
 				*///?}

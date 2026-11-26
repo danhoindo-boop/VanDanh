@@ -7,44 +7,45 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
-//? if <26.3 {
-import org.spongepowered.asm.mixin.Shadow;
-//?} else {
-/*import net.minecraft.world.item.component.SwingAnimation;
-*///?}
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/** Minecraft 26.3: play original Sounds swoosh for weapons/tools swung into empty air. */
 @Mixin(LivingEntity.class)
-public class SwordSwingSoundEffect {
-    //? if <26.3 {
-    @Shadow
-    public int swingTime;
-    //?}
-    @Unique
-    private static long lastPlayed = 0;
-    @Unique
-    private static final long COOLDOWN = 250;
+public abstract class SwordSwingSoundEffect {
+    @Unique private static long sounds$lastAirSwingMillis = 0L;
+    @Unique private static final long sounds$airSwingCooldownMillis = 230L;
 
-    //? if <26.3 {
-    @Inject(method = "swing(Lnet/minecraft/world/InteractionHand;Z)V", at = @At(value = "HEAD"))
-    public void $start_sword_swoosh_sound(InteractionHand interactionHand, boolean bl, CallbackInfo ci) {
-    //?} else {
-    /*@Inject(method = "swingAndResetAttackStrength", at = @At(value = "HEAD"))
-    public void $start_sword_swoosh_sound(InteractionHand interactionHand, SwingAnimation animation, boolean sendToSwingingEntity, CallbackInfo ci) {
-    *///?}
-        long currentTime = System.currentTimeMillis();
-        var entity =  (LivingEntity) (Object) this;
-        if (!entity.level().isClientSide()) return;
-        if (entity instanceof LocalPlayer localPlayer && Minecraft.getInstance().player != null && localPlayer.getUUID().equals(Minecraft.getInstance().player.getUUID())) {
-            if (entity.getItemInHand(interactionHand).is(ItemTags.SWORDS) && (currentTime - lastPlayed > COOLDOWN)) {
-                SoundsConfig.get(WorldSoundsConfig.class).swordSwooshSoundEffect.playSound();
-                lastPlayed = currentTime;
-            }
-        }
+    // 26.3 signature: boolean swing(InteractionHand, SwingAnimation, boolean)
+    // The old 26.2 signature swing(InteractionHand, boolean) no longer exists.
+    @Inject(
+        method = "swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z",
+        at = @At("HEAD")
+    )
+    private void sounds$playAirToolSwing(InteractionHand hand, SwingAnimation animation,
+                                        boolean sendToSwingingEntity,
+                                        CallbackInfoReturnable<Boolean> cir) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (!(entity instanceof LocalPlayer)) return;
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player != entity || minecraft.level == null) return;
+        if (minecraft.hitResult == null || minecraft.hitResult.getType() != HitResult.Type.MISS) return;
+
+        ItemStack stack = entity.getItemInHand(hand);
+        if (!(stack.is(ItemTags.SWORDS) || stack.is(ItemTags.AXES)
+                || stack.is(ItemTags.PICKAXES) || stack.is(ItemTags.SHOVELS)
+                || stack.is(ItemTags.HOES))) return;
+
+        long now = System.currentTimeMillis();
+        if (now - sounds$lastAirSwingMillis < sounds$airSwingCooldownMillis) return;
+        sounds$lastAirSwingMillis = now;
+        // Reuse the Sounds 2.6 original swoosh event and its existing World Sounds config.
+        SoundsConfig.get(WorldSoundsConfig.class).swordSwooshSoundEffect.playSound();
     }
-
 }

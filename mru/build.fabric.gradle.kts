@@ -22,6 +22,7 @@ dependencies {
     compileOnly(mcLibrary("travelers-backpack-fabric"))
     compileOnly(mcLibrary("sophisticated-core-fabric"))
     compileOnly(mcLibrary("sophisticated-backpacks-fabric"))
+    compileOnly(mcLibrary("porting-lib-transfer"))
     compileOnly(mcLibrary("jade-fabric"))
     compileOnly(mcLibrary("cca-entity"))
     compileOnly(mcLibrary("cca-base"))

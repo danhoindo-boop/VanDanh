@@ -17,10 +17,13 @@ plugins {
 
 rootProject.name = "JavaEditionMods"
 
-// Only configure the projects needed to build Sounds Horror for Minecraft 26.3.
 val modTargets = mapOf(
-    "mru" to listOf("26.3"),
-    "sounds" to listOf("26.3")
+    "fog" to listOf("26.2", "26.3"),
+    "mru" to listOf("26.2", "26.3"),
+    "sounds" to listOf("26.3"),
+    "shields" to listOf("26.2", "26.3"),
+    "glass" to listOf("26.2"),
+    "snow" to listOf("26.2", "26.3")
 )
 
 dependencyResolutionManagement {
@@ -45,6 +48,6 @@ stonecutter {
                 }
             }
         }
-        vcsVersion.set("26.3-fabric")
+        vcsVersion.set("26.2-fabric")
     }
 }

@@ -18,7 +18,7 @@ public abstract class HorrorAudioVolumeMixin {
         ModConfig config;
         try { config = SoundsConfig.get(ModConfig.class); }
         catch (RuntimeException ex) { return; } // Config not loaded yet
-        Identifier id = ((SoundInstance)(Object)this).getIdentifier();
+        Identifier id = ((SoundInstance)(Object)this).getLocation();
         if (id == null) return;
         String path = id.getPath();
         float scale = 1.0f;

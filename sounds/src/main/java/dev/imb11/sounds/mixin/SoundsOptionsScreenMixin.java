@@ -28,7 +28,7 @@ public class SoundsOptionsScreenMixin extends Screen {
                 Button
                         .builder(Component.translatable("sounds.config.static"), (btn) -> {
                             //? if <26.3 {
-                            this.minecraft.gui.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
+                            this.minecraft.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
                             //?} else {
                             /*this.minecraft.gui.setScreen(new dev.imb11.sounds.gui.SoundsConfigScreen(this));
                             *///?}
