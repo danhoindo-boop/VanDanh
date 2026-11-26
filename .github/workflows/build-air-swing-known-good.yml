@@ -1,0 +1,64 @@
+name: Build Air Swing from successful Build 8
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  air-swing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout successful Build 8 source
+        uses: actions/checkout@v4
+        with:
+          ref: dae2e60
+          path: stable
+      - name: Checkout latest air swing change only
+        uses: actions/checkout@v4
+        with:
+          path: latest
+      - name: Apply ONLY two Air Swing files
+        shell: bash
+        run: |
+          set -euo pipefail
+          java_path='sounds/src/main/java/dev/imb11/sounds/mixin/world/mechanics/SwordSwingSoundEffect.java'
+          json_path='sounds/src/main/resources/sounds.mixins.json'
+          test -f "latest/$java_path"
+          test -f "latest/$json_path"
+          cp "latest/$java_path" "stable/$java_path"
+          cp "latest/$json_path" "stable/$json_path"
+          echo 'Baseline:'
+          git -C stable rev-parse --short HEAD
+          echo 'Changed files:'
+          git -C stable diff --name-only
+          test "$(git -C stable diff --name-only | wc -l)" -eq 2
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build Sounds Fabric 26.3
+        working-directory: stable
+        run: bash ./gradlew --no-daemon :sounds:26.3-fabric:build --stacktrace
+      - name: Copy installable JAR
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          mapfile -t jars < <(find stable/sounds -type f -path '*/26.3-fabric/build/libs/*.jar' ! -name '*sources*' ! -name '*dev*' ! -name '*javadoc*')
+          if [ "${#jars[@]}" -ne 1 ]; then
+            printf 'Expected one JAR. Found %s:\n' "${#jars[@]}"
+            printf '%s\n' "${jars[@]}"
+            exit 1
+          fi
+          cp "${jars[0]}" dist/Sounds_26.3_AirSwing_TEST.jar
+      - name: Upload Air Swing JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sounds-26.3-AirSwing-TEST
+          path: dist/Sounds_26.3_AirSwing_TEST.jar
+          if-no-files-found: error
