@@ -27,7 +27,7 @@ public class ClientUtil {
 		//? if >26.2 {
 		/*return level.clockManager().getInstance(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)).totalTicks();
 		 *///?} else if >26 {
-		return level.clockManager().getTotalTicks(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD));
+		return level.clockManager().getInstance(level.registryAccess().getOrThrow(WorldClocks.OVERWORLD)).totalTicks();
 		//?} else
 		//return level.getDayTime();
 	}
